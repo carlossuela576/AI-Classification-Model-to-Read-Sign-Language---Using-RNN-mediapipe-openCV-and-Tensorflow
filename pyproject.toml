@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signlang"
+version = "0.2.0"
+description = "Sign-language hand-gesture classification: shared preprocessing, models and tooling for local capture and Colab training."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+# Local PC: webcam capture and live inference
+# app.py uses the legacy mp.solutions API, removed in newer MediaPipe releases (needs Python <= 3.12)
+local = ["opencv-python", "mediapipe>=0.10,<0.10.30", "tensorflow"]
+# Colab / training
+train = ["tensorflow", "scikit-learn", "pandas", "matplotlib", "seaborn"]
+dev = ["pytest", "tensorflow", "scikit-learn", "pandas", "matplotlib", "seaborn", "opencv-python-headless"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
